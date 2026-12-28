@@ -5,13 +5,15 @@ import json
 import re
 import sqlite3
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
+from . import _graph, _office
 from ._core import (effective, embed, fts_document, fts_query, fts_query_relaxed,
                     heading_paths, sha256_hex, verify_source_hash)
 
-MAX_BYTES = 2 * 1024 * 1024
+MAX_BYTES = _office.TEXT_LIMIT
 _APP = 0x4A4B4231
 _SCHEMA = (
     """CREATE TABLE versions(
@@ -111,10 +113,16 @@ class Library:
                     for sql in _SCHEMA:
                         self.db.execute(sql)
                     self.db.execute(f"PRAGMA application_id={_APP}")
-                    self.db.execute("PRAGMA user_version=1")
+                    _graph.ensure_tables(self.db)
+                    self.db.execute("PRAGMA user_version=2")
             else:
-                _check(app == _APP and self.db.execute("PRAGMA user_version").fetchone()[0] == 1,
+                schema = self.db.execute("PRAGMA user_version").fetchone()[0]
+                _check(app == _APP and schema in (1, 2),
                        "数据库类型或版本不受支持")
+                if schema == 1:
+                    with self._transaction():
+                        self._rebuild()
+                        self.db.execute("PRAGMA user_version=2")
         except BaseException:
             self.close()
             raise
@@ -165,6 +173,7 @@ class Library:
         _check(count, "没有可索引的正文")
         self.db.execute("INSERT INTO heads VALUES (?,?) ON CONFLICT(document) DO UPDATE "
                         "SET version=excluded.version", (key, version))
+        _graph.index(self.db, key, version, _passages(text))
 
     def put(self, document, content, *, valid_from=None, valid_to=None, expected=None):
         """Append and select a revision. expected=0 means create only."""
@@ -191,13 +200,52 @@ class Library:
 
     def ingest(self, document, file, **kwargs):
         with Path(file).open("rb") as source:
-            raw = source.read(MAX_BYTES + 1)
-        _check(len(raw) <= MAX_BYTES, "文件超过 2 MiB")
+            raw = source.read(_office.byte_limit(file) + 1)
+        return self.ingest_bytes(document, raw, filename=Path(file).name, **kwargs)
+
+    def ingest_bytes(self, document, data, *, filename, **kwargs):
+        """Only use filename to choose a parser. Store extracted text, never the binary."""
+        _check(isinstance(data, bytes) and isinstance(filename, str) and filename.strip(),
+               "请提供文件字节和原文件名")
         try:
-            text = raw.decode("utf-8")
-        except UnicodeDecodeError:
-            raise KnowledgeError("请提供 UTF-8 Markdown 或纯文本") from None
+            text = _office.extract(data, filename)
+        except _office.ImportFailure as exc:
+            raise KnowledgeError(str(exc)) from None
         return self.put(document, text, **kwargs)
+
+    def documents(self):
+        """All document IDs, including expired or future selections."""
+        return [row[0] for row in self.db.execute("SELECT document FROM heads ORDER BY document")]
+
+    def read(self, document, version=None):
+        """Read a verified revision as imported text, without filtering by date."""
+        if version is None:
+            head = self._head(_doc(document))
+            _check(head, "未找到文档")
+            version = head["version"]
+        return self._get(document, version)["content"]
+
+    def _rebuild(self):
+        _graph.ensure_tables(self.db)
+        self.db.execute("DELETE FROM graph_edges")
+        for row in self.db.execute("SELECT document,version FROM heads"):
+            key, version = row
+            _graph.index(self.db, key, version, _passages(self.read(key, version)))
+        return self.db.execute("SELECT count(*) FROM graph_edges").fetchone()[0]
+
+    def rebuild_graph(self):
+        """Recreate the graph from selected versions in one atomic write."""
+        with self._transaction():
+            return self._rebuild()
+
+    def graph(self, node=None, *, direction="both", kind=None, limit=200):
+        """Read one-hop declarations in selected versions, regardless of dates."""
+        _check(node is None or isinstance(node, str) and 0 < len(node.strip()) <= 120
+               and len(node) <= 120 and "\0" not in node, "节点名称无效")
+        _check(direction in ("both", "in", "out"), "查询方向应为 both、in 或 out")
+        _check(kind is None or kind in _graph.KINDS, "关系类型无效")
+        _check(type(limit) is int and 1 <= limit <= 5000, "返回关系数应为 1 到 5000")
+        return _graph.query(self.db, node, direction, kind, limit)
 
     def use(self, document, version, *, expected):
         """Select an archived revision without renumbering or deleting history."""
@@ -261,6 +309,16 @@ class Library:
                                    first_line=row["first_line"], last_line=row["last_line"],
                                    source_hash=row["source_hash"])))
         return sorted(ranked, key=lambda hit: -hit["score"])[:limit]
+
+    def ask(self, query, model, *, limit=5, as_of=None):
+        """Invoke a trusted local callable with copies of the selected excerpts."""
+        _check(callable(model), "请提供可调用的本地模型")
+        hits = self.search(query, limit=limit, as_of=as_of)
+        if not hits:
+            return {"answer": None, "hits": []}
+        answer = model(query, deepcopy(hits))
+        _check(isinstance(answer, str) and answer.strip(), "本地模型应返回非空文本")
+        return {"answer": answer, "hits": hits}
 
     def cite(self, citation):
         """Read an exact stored version, including historical or expired versions."""

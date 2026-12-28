@@ -67,7 +67,7 @@ LIVING OS · 企业生命系统　/　可追溯知识库社区版　/　`jiuliu-
 
 ## 自己跑一次
 
-从 [v0.1.0 发布页](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.1.0) 下载 wheel 和源码，按[安装说明](guide.md)完成安装，在解压后的源码根目录执行以下命令。
+按[安装说明](guide.md)从联合包安装知识库，再下载并解压 [0.2.0 源码](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.2.0.zip)。在能看到 `examples/` 的源码根目录执行以下命令。
 
 ```sh
 python examples/compare_search.py

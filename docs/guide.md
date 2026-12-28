@@ -4,11 +4,15 @@
 
 Python 包名为 `jiuliu-knowledge`，导入名为 `jiuliu_knowledge`。
 
-[项目首页](../README.md) · [九条查询实测](field-test.md) · [v0.1.0 下载页](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.1.0)
+[项目首页](../README.md) · [九条查询实测](field-test.md)
 
 本文用图书角的两版借阅说明，完整演示建库、检索、修订、回查、切回和冲突处理。只想看对比结果，请先运行 [compare_search.py](../examples/compare_search.py)，它会创建并自动清理临时数据库。
 
 ## 1. 安装
+
+从[项目首页](../README.md)任选一个联合包，完整解压到可写目录。只想在 Windows 上试用，可从 `JiuliuStudio` 目录双击 `Start.cmd`。轻量版没有捆绑 Python。如果本机尚无合适环境，Windows x64 用户可先用 `Prepare-Windows.cmd`，核对下载清单并确认后联网准备。已有解释器和所需组件时，可直接离线使用。
+
+### 开发者安装
 
 准备 Python 3.11 或更高版本、带 FTS5 的 SQLite 和一份可写的本地目录。以下命令使用 `python`。如果系统只提供 `python3` 或 `py -3.11`，创建虚拟环境时请换成可用命令。
 
@@ -24,18 +28,39 @@ Windows PowerShell 激活环境可运行 `.\.venv\Scripts\Activate.ps1`。Linux 
 python -c "import sys, sqlite3; print(sys.version, sqlite3.sqlite_version); sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE t USING fts5(body)')"
 ```
 
-到 [Releases](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.1.0) 下载 `jiuliu_knowledge-0.1.0-py3-none-any.whl`，在该文件所在目录运行下列命令。安装时不会查找在线包索引。
+进入解压后的 `JiuliuStudio/packages/` 目录，找到 `jiuliu_knowledge-0.2.0-py3-none-any.whl`，在该文件所在目录运行下列命令。安装时不会查找在线包索引。
 
 ```sh
-python -m pip install --no-index --no-deps jiuliu_knowledge-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps jiuliu_knowledge-0.2.0-py3-none-any.whl
 python -m jiuliu_knowledge --version
 ```
 
-版本应为 `0.1.0`。下文使用的 `python -m jiuliu_knowledge` 与激活虚拟环境后的 `jiuliu-knowledge` 等效。
+版本应为 `0.2.0`。下文使用的 `python -m jiuliu_knowledge` 与激活虚拟环境后的 `jiuliu-knowledge` 等效。只使用知识库 CLI 或 Python 库时，到这里就已装好。如需工作台，继续在同一目录、同一环境安装另一个 wheel。
+
+~~~sh
+python -m pip install --no-index --no-deps ./jiuliu_agent_flow-0.2.0-py3-none-any.whl
+python -m jiuliu_agent_flow.studio
+~~~
+
+也可用 `jiuliu-studio` 启动。PDF、DOCX 的可选依赖另见[本地导入指南](relations.md#导入-pdf-和-word)。
+
+### 工作台与模型
+
+**默认离线。** 在“知识库”检索文档、查看图谱和版本，无需模型账号。工作台中的示例车队和规则均为虚构。要试用模型问答，请先使用示例资料。
+
+1. 打开“模型设置”，填写你有权使用的 OpenAI 兼容 Chat Completions 服务地址、模型名和可选的 API Key。配置保存在当前工作台进程的内存中。工作台不提供推理服务。
+2. 在“知识问答”输入“续保应该提前多少天？”。先看预览里的目标地址、模型、问题和编号摘录。仅在确认有权将这些内容发往该服务时选择“同意发送以上内容”。
+3. 展开引用，按文档版本、行号和正文核对结论。初始示例的现行条文写到期前 15 天，历史资料写 7 天。模型回答不改写资料或审批结论。退出模型模式可选择“切回离线”，此前已发出的资料仍受目标服务的数据处理政策约束。
+
+![工作台中的资料和依据核对界面](screenshots/insight.png)
+
+想试新功能，请看[岗位反查、图谱重建、PDF 与 Word 导入及模型接口](relations.md)。
+
+**升级前**　关闭所有旧版进程，备份数据库，在副本上验证。首次打开旧库会自动迁移至格式 2，格式 1 的客户端将无法重新打开这个副本。回退时使用原备份和旧客户端，升级后新写入的修订需要另行保留。
 
 ## 2. 建立第一个文件库
 
-下载 [同版源码 ZIP](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.1.0.zip) 并解压，进入能看到 `examples/` 的根目录。也可以把 [reading-v1.md](../examples/reading-v1.md) 和 [reading-v2.md](../examples/reading-v2.md) 按原名放入自己的 `examples/` 目录。
+下载 [同版源码 ZIP](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.2.0.zip) 并解压，进入能看到 `examples/` 的根目录。也可以把 [reading-v1.md](../examples/reading-v1.md) 和 [reading-v2.md](../examples/reading-v2.md) 按原名放入自己的 `examples/` 目录。
 
 全程在同一目录执行。请使用新的 `reading.sqlite` 文件。如果已有同名库，给下列所有命令换一个新库名，保留原库。
 
@@ -74,7 +99,7 @@ python -m jiuliu_knowledge --db reading.sqlite search "借阅期限是多少天�
 | `insufficient_evidence` | 命令行在没有命中时返回 `true`。即便返回 `false`，仍须读原文判断证据是否足够 |
 | `citation` | 按文档编号、版本、完整段落起止行及内容摘要回查，行号从 1 开始且包含两端 |
 
-检索先将中文双字和英文词元送入 SQLite FTS5，也支持单汉字查询。标题词元权重更高。全词元查询没有命中时，程序尝试去掉部分常见疑问词，放宽匹配。最多取 150 条候选，以 BM25 排名和本地哈希向量相似度重排。词面差别很大的同义表达可能落在候选集之外。
+检索先将中文双字和英文词元送入 SQLite FTS5，也支持单汉字查询。标题词元权重更高。全词元查询没有命中时，程序尝试去掉部分常见疑问词，放宽匹配。最多取 150 个匹配段落，以 BM25 排名和本地哈希向量相似度重排。词面差别很大的同义表达可能检索不到。
 
 ## 3. 发布第二版，核对上一版
 
@@ -168,7 +193,7 @@ with Library(":memory:") as kb:
 | 看到的情况 | 建议 |
 | --- | --- |
 | 数据库操作失败 | 检查父目录可写、本机 SQLite 支持 FTS5、文件为本工具新建的库。一个工作线程使用一个连接 |
-| 无法读取文件 | 确认路径正确、编码为 UTF-8，每份不超过 2 MiB。PDF、扫描件、网页和 Office 文件需要先转换 |
+| 无法读取文件 | 检查路径、UTF-8 文本或提取结果是否在 2 MiB 内。PDF 和 DOCX 需要 office 扩展。扫描件请先在本地做 OCR |
 | 文档编号无效 | 长度 1–80 个字符。首字符用字母、汉字、数字或下划线，后续还可以用点号、连字符 |
 | 没有可索引的正文 | 检查是否只有标题或元数据。段落按空行、标题划分，长段按行拆分，开头由两行 `---` 包围的元数据不参与检索 |
 | 内容找不到 | 先确认当前版本和有效期。再使用原文词汇，避免只给同义改写。查询长度上限 256 个字符，`--limit` 为 1–50，默认 5 |

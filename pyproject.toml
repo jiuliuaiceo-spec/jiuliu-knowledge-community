@@ -4,8 +4,8 @@ build-backend = "uv_build"
 
 [project]
 name = "jiuliu-knowledge"
-version = "0.1.0"
-description = "Local, versioned Markdown retrieval with verifiable Chinese and English citations"
+version = "0.2.0"
+description = "Offline versioned retrieval, document graph and source citations"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -13,9 +13,12 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
 authors = [{ name = "玖陆智能科技（内蒙古）有限公司" }]
 
+[project.optional-dependencies]
+office = ["pypdf>=5,<8", "python-docx>=1.2,<2"]
+
 [project.urls]
 Repository = "https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community"
-Documentation = "https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/blob/v0.1.0/docs/guide.md"
+Documentation = "https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/blob/main/docs/guide.md"
 Issues = "https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/issues"
 
 [project.scripts]

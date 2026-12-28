@@ -1,90 +1,37 @@
-![LIVING KNOWLEDGE · 玖陆AI · 企业记忆系统](docs/header.svg)
-
 # LIVING KNOWLEDGE · 玖陆AI 企业记忆系统
 
-LIVING OS · 企业生命系统　/　知识库 V2 · 可追溯知识库社区版
+**可追溯知识库社区版 0.2.0**　·　LIVING OS 企业生命系统　·　`jiuliu-knowledge`　·　[Apache-2.0](LICENSE)
 
-`jiuliu-knowledge`　·　Python 3.11+　·　SQLite FTS5　·　Apache-2.0
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.2.0/Jiuliu-Studio-0.2.0-windows-light.zip)　·　[下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.2.0/Jiuliu-Studio-0.2.0-developer.zip)　·　[安装与使用指南](docs/guide.md)
 
-[下载安装包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.1.0) · [使用指南](docs/guide.md) · [九条查询实测](docs/field-test.md) · [运行对比脚本](examples/compare_search.py)
+两个压缩包都包含知识库和 LIVING FLOW 协作工作台，**选一个即可**。从另一个项目下载过同版联合包，也可以直接用。Python wheel 位于解压后的 `JiuliuStudio/packages/`，无需单独下载。
 
-借阅规则从十四天改成二十一天。今天搜索，应该看到二十一天。上周发给读者的答复写着十四天，今天还能找回当时的原文吗？
+**制度改了，怎样查清当时依据哪一条？** 把制度、手册和岗位表存到本机，按问题查找原文，沿图谱核对关联文件。把引用与当时的判断一起保存，改版后仍能回查原段落、版本和行号。这里的企业记忆来自团队主动收录的资料，程序不会自动采集聊天记录。
 
-**LIVING KNOWLEDGE 让检索结果带着出处走。** 每条命中都附有文档编号、版本、原文行号和内容摘要。把这份引用和答复一起保存，日后即使文档已修订，也能从同一数据库中取回原段落。
+![玖陆AI 联合工作台首页](docs/screenshots/home.png)
 
-这里的“企业记忆”指团队主动收录的制度、手册和技术文档，以及修订前后可核对的版本。单个 Agent 的对话记忆往往服务于一段会话。需要让同事或另一个 Agent 复核判断时，可以把当时保存的引用交给有权访问同一数据库的人，双方对照同一段原文。
+## 先用示例资料走一遍
 
-社区版提供本地的文档存取与检索能力。由人或应用显式写入资料、保存引用。它不会自动采集对话、推断决策理由或自主学习。检索与回查无需模型账号或第三方 Python 运行依赖。
+1. **打开工作台。** Windows 用户把压缩包完整解压到可写目录。已有 Python 3.11+ 和 SQLite FTS5，可双击 `JiuliuStudio/Start.cmd`。Windows x64 还可先运行 `Prepare-Windows.cmd` 按提示准备环境，该步骤需确认后联网下载组件。开发者可按[安装指南](docs/guide.md)安装两个包，运行 `jiuliu-studio`。
+2. **查原文。** 在知识库查找“续保”。虚构的《续保交接办法》要求到期前 15 天提交，历史资料写的是 7 天。打开命中段落，核对标题、版本和行号。即使两份文件都命中，也能沿替代关系辨认新旧规则。
+3. **查职责。** 从关系图谱选择 `renewal`，沿“引用”找到岗位分工表 `roles`，再反向查找哪些文档引用了它。打开关系来源，可核对声明这条关系的原文。
+4. **试一次改版。** 新建一份练习文档，写入“借阅期限为十四天”，再修订为“二十一天”。从版本历史打开第一版，选择“切回此版本”。再次搜索“借阅期限”，检查当前结果。第二版仍保留在历史中。
 
-## 一分钟看见新旧版本
+![从中心文档查看引用、替代和岗位关系](docs/screenshots/graph.png)
 
-建议在新建的虚拟环境中运行。已离线下载 wheel 的读者可将下面的网址换成本地文件路径。
+## 用自己的资料
 
-```sh
-python -m pip install --no-index --no-deps https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.1.0/jiuliu_knowledge-0.1.0-py3-none-any.whl
-python -m jiuliu_knowledge --version
-```
+| 想做什么 | 如何开始 |
+| --- | --- |
+| 导入文件 | 直接读取 UTF-8 Markdown 和纯文本。文字版 PDF、Word DOCX 要先[准备可选解析组件](docs/relations.md#导入-pdf-和-word)。库里保留提取文本，原文件请另存 |
+| 查某个岗位关联的制度 | 在正文独立一行写 `岗位：运营主管`。图谱支持引用、替代、岗位、公司、标签，随选中版本更新，可[从正文重建](docs/relations.md) |
+| 接入自己的模型 | 默认离线检索。在工作台“模型设置”里填写自己的兼容服务，核对目标地址、问题和摘录后再确认发送。可随时切回离线。详见[模型使用说明](docs/guide.md#工作台与模型) |
+| 接入现有程序 | [命令行与 Python 示例](docs/guide.md)演示版本管理、检索与回查。[九条查询实测](docs/field-test.md)展示命中、漏检和没有充分依据的情况 |
 
-把下列代码保存为 UTF-8 文件 `demo.py`，执行 `python demo.py`。示例仅用内存，重复执行也从空库开始。
+**旧库请先备份。** 退出所有使用旧库的进程，完整备份，在副本上升级。首次打开会把 0.1.0 数据库迁移至格式 2，旧客户端无法打开升级后的副本。文档“切回”只切换选中版本，不能降级数据库。
 
-```python
-from jiuliu_knowledge import Library
+适用范围为可信的本机环境。工作台在本地明文保存资料和历史，请保护数据目录及备份。社区版没有用户认证或租户隔离。检索结果和模型回答均需对照来源核实。
 
-with Library(":memory:") as kb:
-    kb.put("reading", "# 借阅\n\n借阅期限为十四天。", expected=0)
-    first = kb.search("借阅期限", limit=1)[0]
-    citation = first["citation"]
-
-    kb.put("reading", "# 借阅\n\n借阅期限为二十一天。", expected=1)
-    print("当前规则", kb.search("借阅期限", limit=1)[0]["excerpt"])
-    print("旧引用", kb.cite(citation)["excerpt"])
-    print("引用位置", citation["document"], citation["version"], citation["first_line"])
-```
-
-预期输出如下。
-
-```text
-当前规则 借阅期限为二十一天。
-旧引用 借阅期限为十四天。
-引用位置 reading 1 3
-```
-
-要把数据留到下次使用，把内存库换为文件路径，例如 `Library("team.sqlite")`。首次写入可用 `expected=0` 防止覆盖同名文档。再次更新前请先读当前版本。
-
-## 它能帮你做什么
-
-| 场景 | 操作 | 能得到什么 |
-| --- | --- | --- |
-| 只记得标题和正文里的几个词 | 搜索“借阅证 照片” | 可同时使用标题和正文定位同一段，返回标题路径和原文 |
-| 给问答工具补上出处 | 保存完整的 `citation`，随后调用 `cite` | 按段落回查指定版本，核对行号和 SHA-256 摘要 |
-| 两个人同时修订手册 | 在写入时声明预期版本 | 发现当前版本已变化时拒绝本次写入，便于重新核对 |
-| 新规则有生效窗口 | 设定 `valid_from`、`valid_to` | 检索按日期过滤当前所选版本，旧引用仍可回查 |
-| 新稿有误 | 通过 `history` 核对后用 `use` 切回 | 旧版重新参与检索，新版仍保留在历史中 |
-
-## 用九个问题测一测
-
-下载 [v0.1.0 源码](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.1.0.zip)，解压并进入含 `examples/` 的根目录。在已安装本包的环境中运行下列命令。
-
-```sh
-python examples/compare_search.py
-```
-
-脚本自带五份虚构材料。七条有答案的问题中，直接查找完整字符串能定位两条，LIVING KNOWLEDGE 首条命中定位六条，事先人工选好关键词能定位七条。另两条没有答案，其中一条仍会返回相关段落。**这些数字描述的是这组例子中的文档定位效果。** [实测文章](docs/field-test.md)列出了每条问题、对照方法、漏检和容易误读的地方。
-
-## 使用边界
-
-- 输入为 UTF-8 Markdown 或纯文本，每份最多 2 MiB。中文双字和英文词元参与索引，候选段落按关键词排名及本地哈希向量相似度重排。
-- 命中表示找到相关原文。`relaxed` 表明采用了宽松匹配，需要进一步核实。程序不生成答案，也不保证同义改写能命中。
-- 适合可信的单机环境。数据库保留历史原文，文件访问者可能读取旧版和过期版本。请保护数据库及其备份。社区版不含身份认证、租户隔离或外部模型服务。
-
-## 文档与许可
-
-- [从安装到命令行、Python 接口和故障排查](docs/guide.md)
-- [借阅期限改了，旧答案如何核对？](docs/field-test.md)
-- [Apache License 2.0 全文](LICENSE) · [署名与声明](NOTICE)
-
-## 项目信息
-
-[快速使用与接口](docs/guide.md) · [实测与对比](docs/field-test.md) · [第三方组件说明](THIRD_PARTY.md) · [版本记录](CHANGELOG.md)
+[版本记录](CHANGELOG.md)　·　[第三方组件](THIRD_PARTY.md)　·　[版权声明](NOTICE)　·　[项目发布页](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.2.0)
 
 Copyright 2026 玖陆智能科技（内蒙古）有限公司

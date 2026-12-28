@@ -4,7 +4,8 @@ import json
 import sqlite3
 import sys
 
-from . import KnowledgeError, Library, __version__
+from . import KnowledgeError, Library, __version__, extract_first
+from ._graph import KINDS
 
 
 def _parser():
@@ -12,7 +13,7 @@ def _parser():
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--db", default="knowledge.sqlite", help="SQLite 文件，默认为 knowledge.sqlite")
     commands = parser.add_subparsers(dest="command", required=True)
-    add = commands.add_parser("add", help="导入一份 UTF-8 文件，选中该版本")
+    add = commands.add_parser("add", help="导入 UTF-8、PDF 或 DOCX 文件，选中该版本")
     add.add_argument("document")
     add.add_argument("file")
     add.add_argument("--valid-from")
@@ -22,6 +23,20 @@ def _parser():
     search.add_argument("query")
     search.add_argument("--limit", type=int, default=5)
     search.add_argument("--as-of")
+    ask = commands.add_parser("ask", help="示范本地接口，原样摘录首条命中，不调用生成模型")
+    ask.add_argument("query")
+    ask.add_argument("--limit", type=int, default=5)
+    ask.add_argument("--as-of")
+    commands.add_parser("documents", help="列出所有文档编号")
+    read = commands.add_parser("read", help="读取导入的正文")
+    read.add_argument("document")
+    read.add_argument("version", nargs="?", type=int)
+    graph = commands.add_parser("graph", help="查看当前选中版本的显式关系，不过滤有效期")
+    graph.add_argument("node", nargs="?")
+    graph.add_argument("--direction", choices=("in", "out", "both"), default="both")
+    graph.add_argument("--kind", choices=KINDS)
+    graph.add_argument("--limit", type=int, default=200)
+    commands.add_parser("rebuild-graph", help="按当前选中版本重建关系")
     history = commands.add_parser("history", help="查看文档历史")
     history.add_argument("document")
     history.add_argument("--as-of")
@@ -45,6 +60,18 @@ def _run(kb, args):
     if args.command == "search":
         hits = kb.search(args.query, limit=args.limit, as_of=args.as_of)
         return {"hits": hits, "insufficient_evidence": not hits}
+    if args.command == "ask":
+        return {"mode": "first_excerpt", **kb.ask(args.query, extract_first,
+                                                  limit=args.limit, as_of=args.as_of)}
+    if args.command == "documents":
+        return {"documents": kb.documents()}
+    if args.command == "read":
+        return {"content": kb.read(args.document, args.version)}
+    if args.command == "graph":
+        return {"edges": kb.graph(args.node, direction=args.direction, kind=args.kind,
+                                  limit=args.limit)}
+    if args.command == "rebuild-graph":
+        return {"edge_count": kb.rebuild_graph()}
     if args.command == "history":
         return {"versions": kb.history(args.document, as_of=args.as_of)}
     if args.command == "use":
