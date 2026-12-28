@@ -10,6 +10,17 @@
 
 ![玖陆AI 联合工作台首页](docs/screenshots/home.png)
 
+## 老板手记 · 如果老板不催，公司靠什么运转？
+
+我管着三家公司，同时用着好几个 AI。后来我发现，负责在几个窗口之间跑腿的那个人，是我。
+
+1. [如果老板不催，公司靠什么运转？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/01-without-reminders.md)
+2. [去年我特批了一次，怎么就成了公司规定？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/02-living-knowledge.md)
+3. [AI 干到一半，系统报超时，老板该不该再派一次？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/03-living-flow.md)
+4. [企业的事都进了 ERP，为什么还要靠老板追？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/04-living-os.md)
+
+[图文目录](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/README.md)　·　[下载完整 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/heads/main/docs/stories/jiuliu-living-os-0.2.0.pdf)　·　[在线阅读](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/jiuliu-living-os-0.2.0.pdf)
+
 ## 先用示例资料走一遍
 
 1. **打开工作台。** Windows 用户把压缩包完整解压到可写目录。已有 Python 3.11+ 和 SQLite FTS5，可双击 `JiuliuStudio/Start.cmd`。Windows x64 还可先运行 `Prepare-Windows.cmd` 按提示准备环境，该步骤需确认后联网下载组件。开发者可按[安装指南](docs/guide.md)安装两个包，运行 `jiuliu-studio`。
