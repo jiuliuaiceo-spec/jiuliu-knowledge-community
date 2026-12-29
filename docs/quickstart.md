@@ -1,12 +1,14 @@
 # 第一次用玖陆AI · 从空白企业办完一笔采购
 
+> **0.4.2**　两个项目共用一个工作台。下载其中一个联合包就能体验查制度和办业务。
+
 [生命系统 · LIVING OS](https://github.com/jiuliuaiceo-spec/living-os) · [企业记忆系统 · LIVING KNOWLEDGE](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community) · [企业神经系统 · LIVING FLOW](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community)
 
 Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../LICENSE)
 
-**0.4.1 零代码上手指南**　用一家虚构公司验证三件事。查得到自己的条款，缺材料时能停下来，补齐后沿原单号交给另一人复核。整个练习可以使用离线规则，无需注册模型服务。
+**0.4.2 零代码上手指南**　用一家虚构公司验证三件事。查得到自己的条款，缺材料时能停下来，补齐后沿原单号交给另一人复核。整个练习可以使用离线规则，无需注册模型服务。
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.1)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.2/Jiuliu-Studio-0.4.2-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.2/Jiuliu-Studio-0.4.2-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.2)
 
 ## 先看路线，按十分钟安排一次体验
 
@@ -29,9 +31,21 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 2. 已具备 Python 3.11 或更高版本与 SQLite FTS5 的电脑可直接启动。Windows x64 缺少运行环境时，按照提示检查下载清单，再确认准备组件。也可单独双击 `Prepare-Windows.cmd`。如果准备完成后首页没有自动打开，再双击一次 `Start.cmd`。
 3. 包内的 Markdown 资料只需基础环境。要读取文字型 PDF、Word DOCX，可在准备时选含文档解析的方案。图片扫描件需要预先完成 OCR。
 
-![星球首页实录，中央为创建企业和续保演练入口](screenshots/v041/living-os.gif)
+![实机动图，星球让出工作区，依次展开知识库、关系图谱，收起后再打开协作工作台和任务记录](screenshots/v042/living-os.gif)
 
-左右拖动星球可旋转，单击可进入协作工作台。要搭建自己的企业，请点「创建我的企业」。首页底部可暂停动画。启用系统的减少动态效果设置后，工作台会显示静态星球。
+**15 秒实机演示**　首页点「知识库」查续保制度，切到「关系图谱」核对引用，收起回到星球，再打开协作工作台看任务记录。动图自动循环，实际操作请启动本地工作台。
+
+**先用示例车队试一下原位操作**
+
+从星球首页点左侧「知识库」，输入「续保」并回车。切到「关系图谱」，选《续保交接办法》，从关系卡片打开原文核对行号。
+
+**怎么收起**　点右上角的 ×、底部小星球或按 Esc。查看原文或放大图谱时，先按 Esc 退出这一层。
+
+**怎样接着做**　同一企业内，收起再打开可以接着看搜索结果和图谱。当前步骤里没提交的办理说明和勾选也会保留。刷新、切换企业或关闭浏览器前请先保存，临时状态不会跨企业带过去。
+
+![星球缩到下方，点图谱右侧「查看原文」即可核对制度和行号](screenshots/v042/demo-graph.png)
+
+左右拖动可以旋转星球，单击星球打开协作工作台。要继续下面的采购练习，请先收起，再点「创建我的企业」。首页底部可暂停动效。启用系统的减少动态效果设置后，工作台显示静态星球。
 
 ## 2　创建自己的工作区
 
@@ -46,7 +60,7 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 
 按 **创建并进入**。新企业初始应有 0 份企业资料、0 位 Agent、0 条流程。若看到车队或续保制度，先点 **切换企业**，确认进入了自己创建的工作区。演示车队单独保留。
 
-![新建青屿办公用品公司的空白工作区](screenshots/v040/empty.png)
+![新建青屿办公用品公司的空白工作区](screenshots/v042/empty.png)
 
 ## 3　一次导入采购制度和岗位表
 
@@ -59,15 +73,15 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 
 选择 **预览导入**。核对文件名、编号和处理结果，新企业应有两篇待新增。点 **确认导入**，再进知识库检查下列两处。
 
-![整批导入之前预览两份资料](screenshots/v040/preview.png)
+![整批导入之前预览两份资料](screenshots/v042/preview.png)
 
 **查原文。** 搜索“两份报价”。打开引用检查条款、版本与行号，确保查到的是这家企业的资料。
 
-![在知识库中核实采购规则的原始段落](screenshots/v040/search.png)
+![在知识库中核实采购规则的原始段落](screenshots/v042/search.png)
 
 **查关系。** 点击 **查看图谱**，从采购制度沿“引用”找到岗位表。制度中的 `引用：qingyu-roles` 明确给出目标文档，`岗位：财务主管` 标明责任岗位。换成自己的文件时，请根据导入预览中的实际编号填写引用。文件名或首行产生的建议分类不会自动写进图谱。
 
-![从制度追到岗位表和责任岗位](screenshots/v040/graph.png)
+![从制度追到岗位表和责任岗位](screenshots/v042/graph.png)
 
 已经有自己的资料？先选一份现行制度和一份岗位表的脱敏副本，按照[文件要求与批量导入规则](batch.md)检查格式和大小。资料可以只保留原文，图谱需要明确的关系标记。若复传相同内容显示“跳过”，直接使用已入库的文档。
 
@@ -82,7 +96,7 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 
 两位都授权读取采购制度与岗位表，点击 **保存两位 Agent 并设计流程**。系统只会让流程使用两人共同获准访问的资料。如果选择主制度时找不到文件，回到 **管理 Agent**，核对两边的资料授权。修改职责说明不会改变已配置的工具和触发条件。
 
-![配置两个岗位的职责和授权范围](screenshots/v040/agents.png)
+![配置两个岗位的职责和授权范围](screenshots/v042/agents.png)
 
 希望加上模型建议时，可按[模型配置说明](guide.md#工作台与模型)接入兼容服务。每次发送前查看服务地址和摘录，确认后再发送。模型没有最终决定权。
 
@@ -93,21 +107,21 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 3. 这次将常规材料设为 **报价 A**，金额达到 **5000** 元时追加 **报价 B**。制度明确写了达到门槛需两份报价。低于门槛仍需一份报价是本例手动选择的演练规则，请按实际规定调整。
 4. 点击 **预览流程**，检查主制度、两位 Agent、复核岗位和条件，确认后点 **确认规则并启用**。
 
-![主制度和金额门槛的配置结果](screenshots/v040/rule.png)
+![主制度和金额门槛的配置结果](screenshots/v042/rule.png)
 
 以后想试另一个流程，可在企业工作区选择 **新建流程** 或 **复制**。流程名称、主制度、材料和金额条件需要分别核对。
 
-![企业工作区集中展示资料、Agent 和流程](screenshots/v040/hub.png)
+![企业工作区集中展示资料、Agent 和流程](screenshots/v042/hub.png)
 
 ## 6　故意少交一份，观察系统能否拦住
 
 **第一轮。** 选择 **办理申请** 或在流程旁点 **发起**。事项填“采购打印设备”，申请人填“林晓”，金额填 **6800**。只勾选报价 A，提交。核验结果应提示缺报价 B，不能结案。记下任务号，点 **退回补件**。
 
-![6800 元只提交一份报价，系统指出缺项](screenshots/v040/missing.png)
+![6800 元只提交一份报价，系统指出缺项](screenshots/v042/missing.png)
 
 **第二轮。** 保留报价 A，补勾报价 B，点击 **提交并运行两位 Agent**。清单完整后，先用申请人“林晓”尝试复核，系统应拒绝。选择财务主管，复核人填“陈宁”，点 **人工确认验收**。
 
-![补齐报价后由另一位模拟复核人确认](screenshots/v040/passed.png)
+![补齐报价后由另一位模拟复核人确认](screenshots/v042/passed.png)
 
 点 **查看回执**。两轮任务号应相同，第一轮保留缺项，第二轮显示已验收。关掉本次启动的程序，再从同一目录启动，通过 **切换企业** 回来检查结果。
 
@@ -143,7 +157,7 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 
 [返回产品首页](../README.md) · [文档导入](batch.md) · [关系图谱](relations.md) · [开发指南](guide.md)
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.1)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.2/Jiuliu-Studio-0.4.2-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.2/Jiuliu-Studio-0.4.2-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.2)
 
 ---
 
