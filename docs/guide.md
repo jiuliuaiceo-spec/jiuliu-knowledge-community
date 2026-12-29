@@ -4,21 +4,23 @@
 
 Python 包名为 `jiuliu-knowledge`，导入名为 `jiuliu_knowledge`。
 
-[项目首页](../README.md) · [九条查询实测](field-test.md)
+[首次零代码体验](quickstart.md) · [批量导入与采购演练](batch.md) · [项目首页](../README.md) · [九条查询实测](field-test.md)
 
 本文用图书角的两版借阅说明，完整演示建库、检索、修订、回查、切回和冲突处理。只想看对比结果，请先运行 [compare_search.py](../examples/compare_search.py)，它会创建并自动清理临时数据库。
 
 ## 试试关系图谱
 
-打开“关系图谱”，选择“续保交接办法”。点“岗位分工表”节点，在“原文依据”中查看版本与行号，点“查看原文”回查这条引用。再把“岗位分工表”选作中心，点“反向查找”，看看还有哪些文件引用它。缩放和拖动只调整视野，关系较多时可以翻页。
+要复现历史车队案例，先切换到“栖云示例车队”。打开“关系图谱”，选择“续保交接办法”。点“岗位分工表”节点，在“原文依据”中查看版本与行号，点“查看原文”回查这条引用。再把“岗位分工表”选作中心，点“反向查找”，看看还有哪些文件引用它。缩放和拖动只调整视野，关系较多时可以翻页。
 
 图谱来自正文明确声明的关系。没有关系时，请先核对文档版本与写法。重建图谱不会补写原文，也不会让模型推测企业关系。
 
-[企业架构深度版 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/enterprise-architecture.pdf)　·　[企业记忆系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/living-knowledge.pdf)　·　[企业神经系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/living-flow.pdf)
+[企业架构深度版 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.4.0/docs/depth/enterprise-architecture.pdf)　·　[企业记忆系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.4.0/docs/depth/living-knowledge.pdf)　·　[企业神经系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.4.0/docs/depth/living-flow.pdf)
 
 ## 1. 安装
 
-从[项目首页](../README.md)任选一个联合包，完整解压到可写目录。只想在 Windows 上试用，可从 `JiuliuStudio` 目录双击 `Start.cmd`。轻量版没有捆绑 Python。如果本机尚无合适环境，Windows x64 用户可先用 `Prepare-Windows.cmd`，核对下载清单并确认后联网准备。已有解释器和所需组件时，可直接离线使用。
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.0)
+
+选择一个 0.4.0 联合包，完整解压到可写的新目录。只想在 Windows 上试用，可从 `JiuliuStudio` 目录双击 `Start.cmd`。轻量版没有捆绑 Python。如果本机尚无合适环境，Windows x64 用户可先用 `Prepare-Windows.cmd`，核对下载清单并确认后联网准备。已有解释器和所需组件时，可直接离线使用。
 
 ### 开发者安装
 
@@ -36,17 +38,17 @@ Windows PowerShell 激活环境可运行 `.\.venv\Scripts\Activate.ps1`。Linux 
 python -c "import sys, sqlite3; print(sys.version, sqlite3.sqlite_version); sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE t USING fts5(body)')"
 ```
 
-进入解压后的 `JiuliuStudio/packages/` 目录，找到 `jiuliu_knowledge-0.3.0-py3-none-any.whl`，在该文件所在目录运行下列命令。安装时不会查找在线包索引。
+进入解压后的 `JiuliuStudio/packages/` 目录，找到 `jiuliu_knowledge-0.4.0-py3-none-any.whl`，在该文件所在目录运行下列命令。安装时不会查找在线包索引。
 
 ```sh
-python -m pip install --no-index --no-deps jiuliu_knowledge-0.3.0-py3-none-any.whl
+python -m pip install --no-index --no-deps jiuliu_knowledge-0.4.0-py3-none-any.whl
 python -m jiuliu_knowledge --version
 ```
 
-版本应为 `0.3.0`。下文使用的 `python -m jiuliu_knowledge` 与激活虚拟环境后的 `jiuliu-knowledge` 等效。只使用知识库 CLI 或 Python 库时，到这里就已装好。如需工作台，继续在同一目录、同一环境安装另一个 wheel。
+安装版本应为 `0.4.0`。下文使用的 `python -m jiuliu_knowledge` 与激活虚拟环境后的 `jiuliu-knowledge` 等效。只使用知识库 CLI 或 Python 库时，到这里就已装好。如需工作台，继续在同一目录、同一环境安装另一个 wheel。
 
 ~~~sh
-python -m pip install --no-index --no-deps ./jiuliu_agent_flow-0.3.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./jiuliu_agent_flow-0.4.0-py3-none-any.whl
 python -m jiuliu_agent_flow.studio
 ~~~
 
@@ -68,7 +70,7 @@ python -m jiuliu_agent_flow.studio
 
 ## 2. 建立第一个文件库
 
-下载 [同版源码 ZIP](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.3.0.zip) 并解压，进入能看到 `examples/` 的根目录。也可以把 [reading-v1.md](../examples/reading-v1.md) 和 [reading-v2.md](../examples/reading-v2.md) 按原名放入自己的 `examples/` 目录。
+解压同版开发包中知识库的源码分发包，进入能看到 `examples/` 的根目录。也可以把 [reading-v1.md](../examples/reading-v1.md) 和 [reading-v2.md](../examples/reading-v2.md) 按原名放入自己的 `examples/` 目录。
 
 全程在同一目录执行。请使用新的 `reading.sqlite` 文件。如果已有同名库，给下列所有命令换一个新库名，保留原库。
 

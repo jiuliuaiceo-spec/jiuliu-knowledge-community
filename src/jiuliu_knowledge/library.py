@@ -184,19 +184,23 @@ class Library:
         _check(not (start and end) or start < end, "失效日必须晚于起始日")
         digest = sha256_hex(content)
         with self._transaction():
-            head = self._head(key)
-            current = head["version"] if head else 0
-            if expected is not None:
-                _check(type(expected) is int and current == expected, "当前版本已变化")
-            if head and (head["source_hash"], head["valid_from"], head["valid_to"]) == (digest, start, end):
-                _check(head["content"] == content, "内容校验失败")
-                return current
-            version = self.db.execute("SELECT coalesce(max(version),0)+1 FROM versions "
-                                      "WHERE document=?", (key,)).fetchone()[0]
-            self.db.execute("INSERT INTO versions VALUES (?,?,?,?,?,?)",
-                            (key, version, digest, content, start, end))
-            self._activate(key, version, content)
-            return version
+            return self._append(key, content, digest, start, end, expected)
+
+    def _append(self, key, content, digest, start, end, expected):
+        """Append validated content inside the caller's transaction."""
+        head = self._head(key)
+        current = head["version"] if head else 0
+        if expected is not None:
+            _check(type(expected) is int and current == expected, "当前版本已变化")
+        if head and (head["source_hash"], head["valid_from"], head["valid_to"]) == (digest, start, end):
+            _check(head["content"] == content, "内容校验失败")
+            return current
+        version = self.db.execute("SELECT coalesce(max(version),0)+1 FROM versions "
+                                  "WHERE document=?", (key,)).fetchone()[0]
+        self.db.execute("INSERT INTO versions VALUES (?,?,?,?,?,?)",
+                        (key, version, digest, content, start, end))
+        self._activate(key, version, content)
+        return version
 
     def ingest(self, document, file, **kwargs):
         with Path(file).open("rb") as source:

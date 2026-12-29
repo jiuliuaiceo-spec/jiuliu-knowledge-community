@@ -67,7 +67,7 @@ LIVING OS · 企业生命系统　/　可追溯知识库社区版　/　`jiuliu-
 
 ## 自己跑一次
 
-按[安装说明](guide.md)从联合包安装知识库，再下载并解压 [0.3.0 源码](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.3.0.zip)。在能看到 `examples/` 的源码根目录执行以下命令。
+按[安装说明](guide.md)从联合包安装知识库，再下载并解压 [0.4.0 源码](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/archive/refs/tags/v0.4.0.zip)。在能看到 `examples/` 的源码根目录执行以下命令。
 
 ```sh
 python examples/compare_search.py

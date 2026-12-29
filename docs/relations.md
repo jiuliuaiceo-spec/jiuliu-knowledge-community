@@ -1,6 +1,6 @@
 # 从岗位找到制度，再核对来源
 
-[LIVING KNOWLEDGE · 玖陆AI 企业记忆系统](../README.md)　/　[基础安装与版本指南](guide.md)
+[LIVING KNOWLEDGE · 玖陆AI 企业记忆系统](../README.md)　/　[基础安装与版本指南](guide.md)　/　[从自己的企业开始](quickstart.md)
 
 一份办法换了复核人，交接时有两个问题。今天哪些制度提到运营主管？上个月岗位调整前，手册写的是谁？
 
@@ -76,10 +76,10 @@ python -m jiuliu_knowledge --db handover.sqlite rebuild-graph
 
 ## 导入 PDF 和 Word
 
-只处理来源可信、大小适中的本地文件。基础包无需第三方运行依赖。需要 PDF 或 DOCX 时，请从[联合包](../README.md)解压出 `JiuliuStudio/packages/` 目录，在该目录安装可选依赖。下面第一条命令使用本机配置的软件源获取依赖，不上传文档。离线环境请提前在同平台准备依赖 wheel。
+只处理来源可信、大小适中的本地文件。基础包无需第三方运行依赖。需要 PDF 或 DOCX 时，若在 Windows 轻量版工作台体验，可先[准备文档解析组件](quickstart.md)。使用 Python SDK 的开发者请从[开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-developer.zip)解压出 `JiuliuStudio/packages/` 目录，在该目录安装可选依赖。下面第一条命令使用本机配置的软件源获取依赖，不上传文档。离线环境请提前在同平台准备依赖 wheel。
 
 ~~~sh
-python -m pip install "./jiuliu_knowledge-0.3.0-py3-none-any.whl[office]"
+python -m pip install "./jiuliu_knowledge-0.4.0-py3-none-any.whl[office]"
 python -m jiuliu_knowledge --db local.sqlite add policy policy.pdf --expect 0
 python -m jiuliu_knowledge --db local.sqlite add roles roles.docx --expect 0
 python -m jiuliu_knowledge --db local.sqlite read roles
@@ -88,7 +88,7 @@ python -m jiuliu_knowledge --db local.sqlite read roles
 如已在 `wheels` 中备齐当前平台的依赖及其间接依赖，可改用以下离线安装命令。
 
 ~~~sh
-python -m pip install --no-index --find-links ./wheels "./jiuliu_knowledge-0.3.0-py3-none-any.whl[office]"
+python -m pip install --no-index --find-links ./wheels "./jiuliu_knowledge-0.4.0-py3-none-any.whl[office]"
 ~~~
 
 Python 可直接使用 `kb.ingest("roles", "roles.docx", expected=0)` 或 `kb.ingest_bytes("roles", data, filename="roles.docx", expected=0)`。后者的 `data` 是文件字节，文件名仅用于选择解析器。两种接口均返回版本号。上传文件时请保留正确扩展名。
