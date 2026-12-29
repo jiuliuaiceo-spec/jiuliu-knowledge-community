@@ -4,15 +4,17 @@
 
 Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](LICENSE)
 
-**0.4.0 社区版｜用两份资料，让第一张采购单按公司的制度走完。**
+**0.4.1 社区版｜用两份资料，让第一张采购单按公司的制度走完。**
+
+![生命系统星球首页实录，光丝随拖动旋转，四个角色环绕主星](docs/screenshots/v041/living-os.gif)
+
+**星球首页实机录屏**　上图会循环播放，无需安装。从左侧「知识库」查制度原文，从右侧「关系图谱」追到岗位和引用。实际操作需启动本地工作台。可在首页底部暂停动效，进入业务页面后动画自动停止。
 
 一笔 6800 元的设备采购，采购专员只拿到一份报价。谁来判断还缺什么？财务主管依据哪条制度复核？老板下个月抽查，还能找回当时的原文吗？
 
 打开联合工作台，新建一家自己的企业，导入制度和岗位表。两位 Agent 分别查依据、核材料。员工按提示补件，复核人作出决定，老板可以从回执沿着同一个任务号检查两轮记录。
 
 [跟着实机截图做一次，目标 10 分钟，全程不用写代码](docs/quickstart.md) · [选择安装包](#下载联合工作台) · [查看开发接口](docs/guide.md)
-
-![联合工作台的星空首页，进入自己的企业或体验车队示例](docs/screenshots/v040/home.png)
 
 ## 从两份资料到一张能复核的采购单
 
@@ -147,7 +149,7 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](LIC
 
 ### 继续阅读
 
-[老板手记 · 四篇图文](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.0/docs/stories/README.md)　·　[企业架构深度版](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.0/docs/depth/enterprise-architecture.pdf)　·　[知识分册](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.0/docs/depth/living-knowledge.pdf)　·　[协作分册](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.0/docs/depth/living-flow.pdf)
+[老板手记 · 四篇图文](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.1/docs/stories/README.md)　·　[企业架构深度版](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.1/docs/depth/enterprise-architecture.pdf)　·　[知识分册](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.1/docs/depth/living-knowledge.pdf)　·　[协作分册](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.1/docs/depth/living-flow.pdf)
 
 [使用指南](docs/guide.md)　·　[零代码上手](docs/quickstart.md)　·　[批量导入](docs/batch.md)　·　[版本记录](CHANGELOG.md)
 
@@ -159,18 +161,18 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](LIC
 3. [AI 干到一半，系统报超时，老板该不该再派一次？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/03-living-flow.md)
 4. [企业的事都进了 ERP，为什么还要靠老板追？](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/main/docs/stories/04-living-os.md)
 
-[0.2.0 老板手记合订本](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.0/docs/stories/jiuliu-living-os-0.2.0.pdf)
+[0.2.0 老板手记合订本](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/blob/v0.4.1/docs/stories/jiuliu-living-os-0.2.0.pdf)
 
 </details>
 
 ## 下载联合工作台
 
-两个仓库提供同一套 **0.4.0** 联合工作台。选一个包即可同时使用知识库和协作中心。
+两个仓库提供同一套 **0.4.1** 联合工作台。选一个包即可同时使用知识库和协作中心。
 
 - **Windows 轻量版**适合直接体验。将整个 ZIP 解压到可写的新目录，双击 `JiuliuStudio/Start.cmd`。没有合适的 Python 3.11+ 与 SQLite FTS5 时，按提示确认下载所需运行组件。仅导入示例 Markdown 无需另外准备 Office 组件。
 - **开发包**含源码、测试、示例、Python 安装包和容器配置。开发者可按[安装说明](docs/guide.md)接入已有应用。升级前请关闭旧程序并完整备份数据，保留原目录。
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.0)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.1)
 
 ---
 

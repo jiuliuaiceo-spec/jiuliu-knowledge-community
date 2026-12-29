@@ -4,9 +4,9 @@
 
 Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../LICENSE)
 
-**0.4.0 零代码上手指南**　用一家虚构公司验证三件事。查得到自己的条款，缺材料时能停下来，补齐后沿原单号交给另一人复核。整个练习可以使用离线规则，无需注册模型服务。
+**0.4.1 零代码上手指南**　用一家虚构公司验证三件事。查得到自己的条款，缺材料时能停下来，补齐后沿原单号交给另一人复核。整个练习可以使用离线规则，无需注册模型服务。
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.0)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.1)
 
 ## 先看路线，按十分钟安排一次体验
 
@@ -29,7 +29,9 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 2. 已具备 Python 3.11 或更高版本与 SQLite FTS5 的电脑可直接启动。Windows x64 缺少运行环境时，按照提示检查下载清单，再确认准备组件。也可单独双击 `Prepare-Windows.cmd`。如果准备完成后首页没有自动打开，再双击一次 `Start.cmd`。
 3. 包内的 Markdown 资料只需基础环境。要读取文字型 PDF、Word DOCX，可在准备时选含文档解析的方案。图片扫描件需要预先完成 OCR。
 
-![星空首页，可创建企业或体验虚构车队](screenshots/v040/home.png)
+![星球首页实录，中央为创建企业和续保演练入口](screenshots/v041/living-os.gif)
+
+左右拖动星球可旋转，单击可进入协作工作台。要搭建自己的企业，请点「创建我的企业」。首页底部可暂停动画。启用系统的减少动态效果设置后，工作台会显示静态星球。
 
 ## 2　创建自己的工作区
 
@@ -141,7 +143,7 @@ Copyright 2026 玖陆智能科技（内蒙古）有限公司 · [Apache-2.0](../
 
 [返回产品首页](../README.md) · [文档导入](batch.md) · [关系图谱](relations.md) · [开发指南](guide.md)
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.0/Jiuliu-Studio-0.4.0-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.0)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-windows-light.zip) · [下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.4.1/Jiuliu-Studio-0.4.1-developer.zip) · [版本说明与校验值](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.4.1)
 
 ---
 
