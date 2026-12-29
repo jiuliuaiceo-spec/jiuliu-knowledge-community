@@ -1,8 +1,8 @@
 # LIVING KNOWLEDGE · 玖陆AI 企业记忆系统
 
-**可追溯知识库社区版 0.2.0**　·　LIVING OS 企业生命系统　·　`jiuliu-knowledge`　·　[Apache-2.0](LICENSE)
+**可追溯知识库社区版 0.3.0**　·　LIVING OS 企业生命系统　·　`jiuliu-knowledge`　·　[Apache-2.0](LICENSE)
 
-[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.2.0/Jiuliu-Studio-0.2.0-windows-light.zip)　·　[下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.2.0/Jiuliu-Studio-0.2.0-developer.zip)　·　[安装与使用指南](docs/guide.md)
+[下载 Windows 轻量版](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.3.0/Jiuliu-Studio-0.3.0-windows-light.zip)　·　[下载开发包](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/download/v0.3.0/Jiuliu-Studio-0.3.0-developer.zip)　·　[安装与使用指南](docs/guide.md)
 
 两个压缩包都包含知识库和 LIVING FLOW 协作工作台，**选一个即可**。从另一个项目下载过同版联合包，也可以直接用。Python wheel 位于解压后的 `JiuliuStudio/packages/`，无需单独下载。
 
@@ -10,7 +10,13 @@
 
 ![玖陆AI 联合工作台首页](docs/screenshots/home.png)
 
-## 老板手记 · 如果老板不催，公司靠什么运转？
+## 从一条制度到一张完成的任务单
+
+演练里有两位 Agent。查证 Agent 找到本单适用的制度和岗位，核验 Agent 对照材料给出缺项或齐备的结果。老板可以打开引用核实原文，再决定退回或验收。默认由本地规则完成演练，模型建议是可选项。
+
+[企业架构深度版 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/enterprise-architecture.pdf)　·　[企业记忆系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/living-knowledge.pdf)　·　[企业神经系统 PDF](https://github.com/jiuliuaiceo-spec/jiuliu-agent-flow-community/raw/refs/tags/v0.3.0/docs/depth/living-flow.pdf)
+
+## 老板手记（0.2.0 存档） · 如果老板不催，公司靠什么运转？
 
 我管着三家公司，同时用着好几个 AI。后来我发现，负责在几个窗口之间跑腿的那个人，是我。
 
@@ -43,6 +49,6 @@
 
 适用范围为可信的本机环境。工作台在本地明文保存资料和历史，请保护数据目录及备份。社区版没有用户认证或租户隔离。检索结果和模型回答均需对照来源核实。
 
-[版本记录](CHANGELOG.md)　·　[第三方组件](THIRD_PARTY.md)　·　[版权声明](NOTICE)　·　[项目发布页](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.2.0)
+[版本记录](CHANGELOG.md)　·　[第三方组件](THIRD_PARTY.md)　·　[版权声明](NOTICE)　·　[项目发布页](https://github.com/jiuliuaiceo-spec/jiuliu-knowledge-community/releases/tag/v0.3.0)
 
 Copyright 2026 玖陆智能科技（内蒙古）有限公司

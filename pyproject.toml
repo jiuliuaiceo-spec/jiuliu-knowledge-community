@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "jiuliu-knowledge"
-version = "0.2.0"
+version = "0.3.0"
 description = "Offline versioned retrieval, document graph and source citations"
 readme = "README.md"
 requires-python = ">=3.11"
